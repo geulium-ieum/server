@@ -30,9 +30,9 @@ public class AdminUserController {
     private final AdminUserService adminUserService;
 
     @Operation(summary = "사용자 목록", description = "모든 사용자 목록을 조회합니다(ADMIN|SUPER_ADMIN)")
-    @GetMapping("/list")
-    public ResponseEntity<Slice<AdminUserListItemResponse>> list(UserInfo admin, @ParameterObject Pageable pageable) {
-        return ResponseEntity.ok(adminUserService.list(admin, pageable));
+    @GetMapping("/list/{email}")
+    public ResponseEntity<Slice<AdminUserListItemResponse>> list(UserInfo admin, @PathVariable(value = "email", required = false) String email, @ParameterObject Pageable pageable) {
+        return ResponseEntity.ok(adminUserService.list(admin, email, pageable));
     }
 
     @Operation(summary = "사용자 상세", description = "특정 사용자의 상세(활동 포함)를 조회합니다(ADMIN|SUPER_ADMIN)")

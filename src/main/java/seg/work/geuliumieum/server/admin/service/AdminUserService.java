@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import seg.work.geuliumieum.server.admin.dto.request.RoleUpdateRequest;
 import seg.work.geuliumieum.server.admin.dto.response.AdminUserDetailResponse;
 import seg.work.geuliumieum.server.admin.dto.response.AdminUserListItemResponse;
@@ -46,9 +47,14 @@ public class AdminUserService {
         }
     }
 
-    public Slice<AdminUserListItemResponse> list(UserInfo admin, @ParameterObject Pageable pageable) {
+    public Slice<AdminUserListItemResponse> list(UserInfo admin, String email, @ParameterObject Pageable pageable) {
         ensureAdmin(admin);
-        return userRepository.findAll(pageable).map(AdminUserListItemResponse::from);
+
+        if (StringUtils.hasText(email)) {
+            return userRepository.findAllByEmailAndDeletedAtIsNull(email, pageable).map(AdminUserListItemResponse::from);
+        } else {
+            return userRepository.findAll(pageable).map(AdminUserListItemResponse::from);
+        }
     }
 
     public AdminUserDetailResponse get(UserInfo admin, Long userId) {

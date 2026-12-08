@@ -20,4 +20,6 @@ public interface UserRepository extends BaseRepository<User> {
     Optional<User> findByRoleAndNameAndPhoneAndDeletedAtIsNull(UserRole role, String name, String phone);
 
     Slice<User> findAllByOrderByCreatedAtDesc(Pageable pageable);
+
+    Slice<User> findAllByEmailAndDeletedAtIsNull(String email, Pageable pageable);
 }
