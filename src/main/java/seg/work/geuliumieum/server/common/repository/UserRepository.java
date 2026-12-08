@@ -1,5 +1,6 @@
 package seg.work.geuliumieum.server.common.repository;
 
+import java.util.Collection;
 import java.util.Optional;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
@@ -13,6 +14,8 @@ public interface UserRepository extends BaseRepository<User> {
     Optional<User> findByEmailAndDeletedAtIsNull(String email);
 
     Optional<User> findByRoleAndEmailAndDeletedAtIsNull(UserRole role, String email);
+
+    Optional<User> findByRoleInAndEmailAndDeletedAtIsNull(Collection<UserRole> role, String email);
 
     Optional<User> findByRoleAndNameAndPhoneAndDeletedAtIsNull(UserRole role, String name, String phone);
 
