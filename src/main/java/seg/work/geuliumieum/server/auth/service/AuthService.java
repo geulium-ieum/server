@@ -277,7 +277,8 @@ public class AuthService {
     public FindIdResponse findId(FindIdRequest request) {
         String name = request.getName().trim();
         String phone = request.getPhone().trim();
-        Optional<User> opt = userRepository.findByNameAndPhoneAndDeletedAtIsNull(name, phone);
+        // 관리자급 권한을 제외하여 검색
+        Optional<User> opt = userRepository.findByRoleAndNameAndPhoneAndDeletedAtIsNull(UserRole.USER, name, phone);
         if (opt.isEmpty()) {
             // 존재 여부 비노출 정책: 동일한 형태의 응답 반환
             return new FindIdResponse("*****@*****");
@@ -288,7 +289,8 @@ public class AuthService {
 
     public void requestPasswordReset(PasswordResetRequest request) {
         String email = request.getEmail().trim().toLowerCase();
-        Optional<User> opt = userRepository.findByEmailAndDeletedAtIsNull(email);
+        // 관리자급 권한을 제외하여 검색
+        Optional<User> opt = userRepository.findByRoleAndEmailAndDeletedAtIsNull(UserRole.USER, email);
         if (opt.isEmpty()) {
             // 존재하지 않아도 동일 응답(열거 방지)
             return;
@@ -328,7 +330,7 @@ public class AuthService {
             throw new ApiException(ErrorCode.PASSWORD_RESET_CODE_INVALID);
         }
 
-        User user = userRepository.findByEmailAndDeletedAtIsNull(email).orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
+        User user = userRepository.findByRoleAndEmailAndDeletedAtIsNull(UserRole.USER, email).orElseThrow(() -> new ApiException(ErrorCode.USER_NOT_FOUND));
         user.setPwd(passwordEncoder.encode(request.getNewPassword()));
         userRepository.save(user);
 
