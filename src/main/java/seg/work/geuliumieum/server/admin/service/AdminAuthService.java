@@ -39,8 +39,8 @@ public class AdminAuthService {
     private static final String PR_TRIES_PREFIX = "pf:tries:";
     private static final String PR_COOLDOWN_PREFIX = "pf:cooldown:";
 
-    @Value("${auth.password.reset.url}")
-    private String passwordResetUrl;
+    @Value("${auth.password.reset.admin-url}")
+    private String passwordResetAdminUrl;
     @Value("${auth.password.reset.maxRetry}")
     private int passwordResetMaxRetry;
     @Value("${auth.password.reset.ttl}")
@@ -69,7 +69,7 @@ public class AdminAuthService {
         RedisUtil.setWithExpiryMin(PR_TRIES_PREFIX + email, "0", passwordResetTtlMinutes);
         RedisUtil.setWithExpirySec(cooldownKey, "1", passwordResetResendCooldownSeconds);
 
-        mailClient.sendPasswordResetEmail(email, user.getName(), passwordResetUrl, code, passwordResetTtlMinutes);
+        mailClient.sendPasswordResetEmail(email, user.getName(), passwordResetAdminUrl, code, passwordResetTtlMinutes);
     }
 
     public void verifyPasswordReset(UserInfo userInfo, PasswordResetVerifyRequest request) {
