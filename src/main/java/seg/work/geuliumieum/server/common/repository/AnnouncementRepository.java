@@ -10,33 +10,33 @@ import seg.work.geuliumieum.server.common.entity.Announcement;
 public interface AnnouncementRepository extends BaseRepository<Announcement> {
 
     @Query("""
-      SELECT
-          new seg.work.geuliumieum.server.announcement.dto.response.AnnouncementResponse(a, u.name)
-      FROM Announcement a
-      JOIN User u ON a.authorId = u.id
-      WHERE a.isPublished = true
-      ORDER BY a.isPinned DESC, a.createdAt DESC
-    """)
+          SELECT
+              new seg.work.geuliumieum.server.announcement.dto.response.AnnouncementResponse(a, u.name)
+          FROM Announcement a
+          JOIN User u ON a.authorId = u.id
+          WHERE a.isPublished = true
+          ORDER BY a.isPinned DESC, a.createdAt DESC
+        """)
     Slice<AnnouncementResponse> findByIsPublishedTrueOrderByIsPinnedDescCreatedAtDesc(Pageable pageable);
 
     @Query("""
-      SELECT
-          new seg.work.geuliumieum.server.announcement.dto.response.AnnouncementResponse(a, u.name)
-      FROM Announcement a
-      JOIN User u ON a.authorId = u.id
-      WHERE a.isPublished = true
-    """)
+          SELECT
+              new seg.work.geuliumieum.server.announcement.dto.response.AnnouncementResponse(a, u.name)
+          FROM Announcement a
+          JOIN User u ON a.authorId = u.id
+          WHERE a.isPublished = true
+        """)
     Slice<AnnouncementResponse> findPublished(Pageable pageable);
 
     @Query("""
-      SELECT
-          new seg.work.geuliumieum.server.announcement.dto.response.AnnouncementResponse(a, u.name)
-      FROM Announcement a
-      JOIN User u ON a.authorId = u.id
-      WHERE a.isPublished = true
-        AND a.isPinned = true
-      ORDER BY a.createdAt DESC
-    """)
+          SELECT
+              new seg.work.geuliumieum.server.announcement.dto.response.AnnouncementResponse(a, u.name)
+          FROM Announcement a
+          JOIN User u ON a.authorId = u.id
+          WHERE a.isPublished = true
+            AND a.isPinned = true
+          ORDER BY a.createdAt DESC
+        """)
     Slice<AnnouncementResponse> findByIsPublishedTrueAndIsPinnedTrueOrderByCreatedAtDesc(Pageable pageable);
 
     @Query("""
