@@ -143,6 +143,7 @@ auth:
   password:
     reset:
       url: http://localhost:5173/auth/password-reset
+      admin-url: http://localhost:3000/password-reset/verify
       maxRetry: 5
       ttl: 10
       coolDown: 60
@@ -215,3 +216,12 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
+
+#auth:
+#  email:
+#    verification:
+#      url: http://localhost:5173/auth/verify-email
+#      admin-url: http://localhost:3000/password-reset/verify
+#  password:
+#    reset:
+#      url: http://localhost:5173/auth/password-reset
