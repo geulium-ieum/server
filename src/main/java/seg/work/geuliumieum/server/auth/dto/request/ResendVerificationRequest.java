@@ -5,9 +5,11 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "ResendVerificationRequest", description = "이메일 인증 코드 재발송 요청")
 public class ResendVerificationRequest {
 

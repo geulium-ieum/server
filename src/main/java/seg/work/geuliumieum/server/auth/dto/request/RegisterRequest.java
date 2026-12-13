@@ -7,9 +7,11 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "RegisterRequest", description = "회원가입 요청 본문")
 public class RegisterRequest {
 
