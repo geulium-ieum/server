@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import seg.work.geuliumieum.server.admin.dto.request.RoleUpdateRequest;
 import seg.work.geuliumieum.server.admin.dto.response.AdminUserDetailResponse;
@@ -30,8 +31,12 @@ public class AdminUserController {
     private final AdminUserService adminUserService;
 
     @Operation(summary = "사용자 목록", description = "모든 사용자 목록을 조회합니다(ADMIN|SUPER_ADMIN)")
-    @GetMapping("/list/{email}")
-    public ResponseEntity<Slice<AdminUserListItemResponse>> list(UserInfo admin, @PathVariable(value = "email", required = false) String email, @ParameterObject Pageable pageable) {
+    @GetMapping("/list")
+    public ResponseEntity<Slice<AdminUserListItemResponse>> list(
+        UserInfo admin,
+        @RequestParam(value = "email", required = false) String email,
+        @ParameterObject Pageable pageable
+    ) {
         return ResponseEntity.ok(adminUserService.list(admin, email, pageable));
     }
 
