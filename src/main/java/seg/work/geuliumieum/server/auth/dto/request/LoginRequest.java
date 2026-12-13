@@ -6,9 +6,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "LoginRequest", description = "이메일/비밀번호 로그인 요청")
 public class LoginRequest {
 

@@ -8,10 +8,12 @@ import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 import seg.work.geuliumieum.server.reminder.constant.RepeatRule;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "ReminderRequest", description = "기일 알림 생성 요청")
 public class ReminderRequest {
 

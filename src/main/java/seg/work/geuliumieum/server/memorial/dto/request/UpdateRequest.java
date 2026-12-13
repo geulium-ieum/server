@@ -7,11 +7,13 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
 import seg.work.geuliumieum.server.common.entity.Memorial;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 import seg.work.geuliumieum.server.memorial.constant.STATUS;
 import seg.work.geuliumieum.server.memorial.constant.VISIBILITY;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "MemorialUpdateRequest", description = "추모관 수정 요청")
 public class UpdateRequest {
 

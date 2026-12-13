@@ -5,9 +5,11 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "PasswordResetRequest", description = "비밀번호 재설정 메일 발송 요청")
 public class PasswordResetRequest {
 
