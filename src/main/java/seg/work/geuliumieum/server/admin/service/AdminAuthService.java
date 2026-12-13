@@ -50,7 +50,7 @@ public class AdminAuthService {
 
     public void requestPasswordReset(PasswordResetRequest request) {
         String email = request.getEmail().trim().toLowerCase();
-        // 관리자급 권한을 제외하여 검색
+        // 관리자급 권한만 검색
         Optional<User> opt = userRepository.findByRoleInAndEmailAndDeletedAtIsNull(List.of(UserRole.SUPER_ADMIN, UserRole.ADMIN), email);
         if (opt.isEmpty()) {
             // 존재하지 않아도 동일 응답(열거 방지)

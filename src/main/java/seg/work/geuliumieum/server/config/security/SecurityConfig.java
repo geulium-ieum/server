@@ -43,6 +43,7 @@ public class SecurityConfig {
                 .requestMatchers("/error", "/", "/favicon.ico", "/index.html", "/static/**", "/css/**", "/js/**", "/images/**").permitAll()
                 .requestMatchers("/api/docs/**", "/api/swagger-ui/**").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/admin/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/memorial/{id}", "/api/memorial/list", "/api/memorial/filter").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/announcement/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/offering/memorial/*/stats", "/api/offering/user/*").permitAll()
