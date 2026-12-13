@@ -32,7 +32,6 @@ pipeline {
             -Djib.console=plain \
             -Djib.to.auth.username=${GITHUB_CREDS_USR} \
             -Djib.to.auth.password=${GITHUB_CREDS_PSW} \
-            -Djib.to.image=${IMAGE_NAME}:${env.BUILD_NUMBER} \
             -Djib.to.image=${IMAGE_NAME}:latest
         """
       }
