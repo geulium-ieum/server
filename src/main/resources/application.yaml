@@ -160,6 +160,9 @@ hermes:
   sendTemplateUrl: ${hermes.baseUrl}/mail/send/template
   familyGroupJoinUrl: http://localhost:5173/family-groups/join?id=
 
+cors:
+  allowed-origins: http://localhost:3000
+
 ---
 
 server:
@@ -217,11 +220,14 @@ springdoc:
   swagger-ui:
     enabled: false
 
-#auth:
-#  email:
-#    verification:
-#      url: http://localhost:5173/auth/verify-email
-#      admin-url: http://localhost:3000/password-reset/verify
-#  password:
-#    reset:
-#      url: http://localhost:5173/auth/password-reset
+auth:
+  email:
+    verification:
+      url: https://react-router-geulium-ieum.vercel.app/auth/verify-email
+  password:
+    reset:
+      url: https://react-router-geulium-ieum.vercel.app/auth/password-reset
+      admin-url: https://geulium-ieum-admin.vercel.app/password-reset/verify
+
+cors:
+  allowed-origins: https://react-router-geulium-ieum.vercel.app,https://geulium-ieum-admin.vercel.app
