@@ -1,9 +1,13 @@
 package seg.work.geuliumieum.server.common.exception.handler;
 
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
@@ -39,18 +43,39 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(ex.getHttpStatus()).body(body);
     }
 
+    // 어노테이션 코드별 우선순위 정의 (숫자가 작을수록 먼저 노출)
+    private static final Map<String, Integer> PRIORITY_MAP = Map.of(
+        "NotBlank", 1,
+        "NotNull", 1,
+        "NotEmpty", 1,
+
+        "Size", 2,
+
+        "Email", 3,
+        "UUID", 3,
+        "Pattern", 3
+    );
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
+    public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException ex) {
         log.error("MethodArgumentNotValidException occurred: {}", ex.getMessage(), ex);
 
         List<Map<String, Object>> details = ex.getBindingResult().getFieldErrors().stream()
+            // 우선순위 순으로 정렬
+            .sorted(Comparator.comparingInt(error ->
+                PRIORITY_MAP.getOrDefault(error.getCode(), 99)
+            ))
+            // 동일한 필드(field)가 이미 처리되었다면 건너뛰기 (가장 우선순위 높은 1개만 유지)
+            .filter(distinctByKey(FieldError::getField))
             .map(this::toFieldError)
-            .collect(Collectors.toList());
+            .toList();
+
         ErrorResponse body = ErrorResponse.of(
             ErrorCode.VALIDATION_FAILED,
             ErrorCode.VALIDATION_FAILED.getDefaultMessage(),
             details
         );
+
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
@@ -157,5 +182,10 @@ public class GlobalExceptionHandler {
         map.put("rejectedValue", fe.getRejectedValue());
         map.put("message", fe.getDefaultMessage());
         return map;
+    }
+
+    private static <T> Predicate<T> distinctByKey(Function<? super T, ?> keyExtractor) {
+        Set<Object> seen = ConcurrentHashMap.newKeySet();
+        return t -> seen.add(keyExtractor.apply(t));
     }
 }

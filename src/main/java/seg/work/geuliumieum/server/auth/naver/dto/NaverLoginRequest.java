@@ -3,8 +3,10 @@ package seg.work.geuliumieum.server.auth.naver.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Data
+@OrderedValidation
 @Schema(name = "NaverLoginRequest", description = "네이버 로그인 요청")
 public class NaverLoginRequest {
 

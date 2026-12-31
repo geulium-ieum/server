@@ -5,9 +5,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "FindIdRequest", description = "아이디(이메일) 찾기 요청")
 public class FindIdRequest {
 

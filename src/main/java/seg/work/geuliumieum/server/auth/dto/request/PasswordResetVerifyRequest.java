@@ -8,9 +8,11 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.validator.constraints.UUID;
+import seg.work.geuliumieum.server.common.validation.OrderedValidation;
 
 @Getter
 @Setter
+@OrderedValidation
 @Schema(name = "PasswordResetVerifyRequest", description = "비밀번호 재설정 검증 및 변경 요청")
 public class PasswordResetVerifyRequest {
 
